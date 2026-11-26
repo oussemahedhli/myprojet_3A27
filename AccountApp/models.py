@@ -35,7 +35,6 @@ class Doctor(User):
         validators=[MinLengthValidator(6)],
     )
     phone = models.CharField(max_length=8, validators=[phone_validator])
-    birth_date = models.DateField(validators=[validate_past_date])
     specialties = models.ManyToManyField(Specialty, related_name='doctors')
 
     def __str__(self):
